@@ -145,8 +145,20 @@ export interface ListAppsData {
     containerRegistryPassword?: string | null;
     containerCommand?: string | null;
     containerArgs?: string | null;
+    /**
+     * @min -9007199254740991
+     * @max 9007199254740991
+     */
     securityContextRunAsUser?: number | null;
+    /**
+     * @min -9007199254740991
+     * @max 9007199254740991
+     */
     securityContextRunAsGroup?: number | null;
+    /**
+     * @min -9007199254740991
+     * @max 9007199254740991
+     */
     securityContextFsGroup?: number | null;
     securityContextPrivileged?: boolean | null;
     gitUrl?: string | null;
@@ -168,15 +180,35 @@ export interface ListAppsData {
     replicas: number;
     envVars: string;
     buildArgs: string;
+    /**
+     * @min -9007199254740991
+     * @max 9007199254740991
+     */
     memoryReservation?: number | null;
+    /**
+     * @min -9007199254740991
+     * @max 9007199254740991
+     */
     memoryLimit?: number | null;
+    /**
+     * @min -9007199254740991
+     * @max 9007199254740991
+     */
     cpuReservation?: number | null;
+    /**
+     * @min -9007199254740991
+     * @max 9007199254740991
+     */
     cpuLimit?: number | null;
     webhookId?: string | null;
     useNetworkPolicy: boolean;
     healthChechHttpGetPath?: string | null;
     healthCheckHttpScheme?: string | null;
     healthCheckHttpHeadersJson?: string | null;
+    /**
+     * @min -9007199254740991
+     * @max 9007199254740991
+     */
     healthCheckHttpPort?: number | null;
     /**
      * @min -9007199254740991
@@ -193,6 +225,10 @@ export interface ListAppsData {
      * @max 9007199254740991
      */
     healthCheckFailureThreshold: number;
+    /**
+     * @min -9007199254740991
+     * @max 9007199254740991
+     */
     healthCheckTcpPort?: number | null;
     /** @format date-time */
     createdAt: string;
@@ -283,6 +319,7 @@ export interface ListAppsData {
       id: string;
       appId: string;
       allowInternetAccess: boolean;
+      allowTraefikAccess: boolean;
       /** @format date-time */
       createdAt: string;
       /** @format date-time */
@@ -307,14 +344,14 @@ export interface ListAppsData {
           id: string;
           name: string;
           projectId: string;
-        } | null;
+        };
         targetAgent?: {
           id: string;
           name: string;
           projectId: string;
-        } | null;
+        };
       }[];
-    } | null;
+    };
   }[];
   /**
    * @min -9007199254740991
@@ -352,8 +389,20 @@ export interface SaveAppPayload {
   containerRegistryPassword?: string | null;
   containerCommand?: string | null;
   containerArgs?: string | null;
+  /**
+   * @min -9007199254740991
+   * @max 9007199254740991
+   */
   securityContextRunAsUser?: number | null;
+  /**
+   * @min -9007199254740991
+   * @max 9007199254740991
+   */
   securityContextRunAsGroup?: number | null;
+  /**
+   * @min -9007199254740991
+   * @max 9007199254740991
+   */
   securityContextFsGroup?: number | null;
   securityContextPrivileged?: boolean | null;
   gitUrl?: string | null;
@@ -375,15 +424,35 @@ export interface SaveAppPayload {
   replicas: number;
   envVars: string;
   buildArgs: string;
+  /**
+   * @min -9007199254740991
+   * @max 9007199254740991
+   */
   memoryReservation?: number | null;
+  /**
+   * @min -9007199254740991
+   * @max 9007199254740991
+   */
   memoryLimit?: number | null;
+  /**
+   * @min -9007199254740991
+   * @max 9007199254740991
+   */
   cpuReservation?: number | null;
+  /**
+   * @min -9007199254740991
+   * @max 9007199254740991
+   */
   cpuLimit?: number | null;
   webhookId?: string | null;
   useNetworkPolicy: boolean;
   healthChechHttpGetPath?: string | null;
   healthCheckHttpScheme?: string | null;
   healthCheckHttpHeadersJson?: string | null;
+  /**
+   * @min -9007199254740991
+   * @max 9007199254740991
+   */
   healthCheckHttpPort?: number | null;
   /**
    * @min -9007199254740991
@@ -400,6 +469,10 @@ export interface SaveAppPayload {
    * @max 9007199254740991
    */
   healthCheckFailureThreshold: number;
+  /**
+   * @min -9007199254740991
+   * @max 9007199254740991
+   */
   healthCheckTcpPort?: number | null;
   ingressNetworkPolicy?: any;
   egressNetworkPolicy?: any;
@@ -455,6 +528,8 @@ export interface SaveAppPayload {
   }[];
   appNetworkPolicy: {
     allowInternetAccess: boolean;
+    /** @default false */
+    allowTraefikAccess: boolean;
     id?: string;
     rules: {
       type: string;
@@ -468,7 +543,7 @@ export interface SaveAppPayload {
       protocol: string;
       id?: string;
     }[];
-  } | null;
+  };
 }
 
 export interface SaveAppData {
@@ -483,8 +558,20 @@ export interface SaveAppData {
   containerRegistryPassword?: string | null;
   containerCommand?: string | null;
   containerArgs?: string | null;
+  /**
+   * @min -9007199254740991
+   * @max 9007199254740991
+   */
   securityContextRunAsUser?: number | null;
+  /**
+   * @min -9007199254740991
+   * @max 9007199254740991
+   */
   securityContextRunAsGroup?: number | null;
+  /**
+   * @min -9007199254740991
+   * @max 9007199254740991
+   */
   securityContextFsGroup?: number | null;
   securityContextPrivileged?: boolean | null;
   gitUrl?: string | null;
@@ -506,15 +593,35 @@ export interface SaveAppData {
   replicas: number;
   envVars: string;
   buildArgs: string;
+  /**
+   * @min -9007199254740991
+   * @max 9007199254740991
+   */
   memoryReservation?: number | null;
+  /**
+   * @min -9007199254740991
+   * @max 9007199254740991
+   */
   memoryLimit?: number | null;
+  /**
+   * @min -9007199254740991
+   * @max 9007199254740991
+   */
   cpuReservation?: number | null;
+  /**
+   * @min -9007199254740991
+   * @max 9007199254740991
+   */
   cpuLimit?: number | null;
   webhookId?: string | null;
   useNetworkPolicy: boolean;
   healthChechHttpGetPath?: string | null;
   healthCheckHttpScheme?: string | null;
   healthCheckHttpHeadersJson?: string | null;
+  /**
+   * @min -9007199254740991
+   * @max 9007199254740991
+   */
   healthCheckHttpPort?: number | null;
   /**
    * @min -9007199254740991
@@ -531,6 +638,10 @@ export interface SaveAppData {
    * @max 9007199254740991
    */
   healthCheckFailureThreshold: number;
+  /**
+   * @min -9007199254740991
+   * @max 9007199254740991
+   */
   healthCheckTcpPort?: number | null;
   /** @format date-time */
   createdAt: string;
@@ -621,6 +732,7 @@ export interface SaveAppData {
     id: string;
     appId: string;
     allowInternetAccess: boolean;
+    allowTraefikAccess: boolean;
     /** @format date-time */
     createdAt: string;
     /** @format date-time */
@@ -645,14 +757,14 @@ export interface SaveAppData {
         id: string;
         name: string;
         projectId: string;
-      } | null;
+      };
       targetAgent?: {
         id: string;
         name: string;
         projectId: string;
-      } | null;
+      };
     }[];
-  } | null;
+  };
 }
 
 export type SaveAppError = {
@@ -682,8 +794,20 @@ export interface GetAppData {
   containerRegistryPassword?: string | null;
   containerCommand?: string | null;
   containerArgs?: string | null;
+  /**
+   * @min -9007199254740991
+   * @max 9007199254740991
+   */
   securityContextRunAsUser?: number | null;
+  /**
+   * @min -9007199254740991
+   * @max 9007199254740991
+   */
   securityContextRunAsGroup?: number | null;
+  /**
+   * @min -9007199254740991
+   * @max 9007199254740991
+   */
   securityContextFsGroup?: number | null;
   securityContextPrivileged?: boolean | null;
   gitUrl?: string | null;
@@ -705,15 +829,35 @@ export interface GetAppData {
   replicas: number;
   envVars: string;
   buildArgs: string;
+  /**
+   * @min -9007199254740991
+   * @max 9007199254740991
+   */
   memoryReservation?: number | null;
+  /**
+   * @min -9007199254740991
+   * @max 9007199254740991
+   */
   memoryLimit?: number | null;
+  /**
+   * @min -9007199254740991
+   * @max 9007199254740991
+   */
   cpuReservation?: number | null;
+  /**
+   * @min -9007199254740991
+   * @max 9007199254740991
+   */
   cpuLimit?: number | null;
   webhookId?: string | null;
   useNetworkPolicy: boolean;
   healthChechHttpGetPath?: string | null;
   healthCheckHttpScheme?: string | null;
   healthCheckHttpHeadersJson?: string | null;
+  /**
+   * @min -9007199254740991
+   * @max 9007199254740991
+   */
   healthCheckHttpPort?: number | null;
   /**
    * @min -9007199254740991
@@ -730,6 +874,10 @@ export interface GetAppData {
    * @max 9007199254740991
    */
   healthCheckFailureThreshold: number;
+  /**
+   * @min -9007199254740991
+   * @max 9007199254740991
+   */
   healthCheckTcpPort?: number | null;
   /** @format date-time */
   createdAt: string;
@@ -820,6 +968,7 @@ export interface GetAppData {
     id: string;
     appId: string;
     allowInternetAccess: boolean;
+    allowTraefikAccess: boolean;
     /** @format date-time */
     createdAt: string;
     /** @format date-time */
@@ -844,14 +993,14 @@ export interface GetAppData {
         id: string;
         name: string;
         projectId: string;
-      } | null;
+      };
       targetAgent?: {
         id: string;
         name: string;
         projectId: string;
-      } | null;
+      };
     }[];
-  } | null;
+  };
 }
 
 export type GetAppError = {
@@ -985,9 +1134,25 @@ export interface ListAgentsData {
     gitUsername?: string | null;
     gitToken?: string | null;
     dockerfilePath: string;
+    /**
+     * @min -9007199254740991
+     * @max 9007199254740991
+     */
     cpuRequest?: number | null;
+    /**
+     * @min -9007199254740991
+     * @max 9007199254740991
+     */
     cpuLimit?: number | null;
+    /**
+     * @min -9007199254740991
+     * @max 9007199254740991
+     */
     memoryRequest?: number | null;
+    /**
+     * @min -9007199254740991
+     * @max 9007199254740991
+     */
     memoryLimit?: number | null;
     encryptedEnvVars?: string | null;
     containerCommand?: string | null;
@@ -1003,6 +1168,10 @@ export interface ListAgentsData {
     healthChechHttpGetPath?: string | null;
     healthCheckHttpScheme?: string | null;
     healthCheckHttpHeadersJson?: string | null;
+    /**
+     * @min -9007199254740991
+     * @max 9007199254740991
+     */
     healthCheckHttpPort?: number | null;
     /**
      * @min -9007199254740991
@@ -1019,6 +1188,10 @@ export interface ListAgentsData {
      * @max 9007199254740991
      */
     healthCheckFailureThreshold: number;
+    /**
+     * @min -9007199254740991
+     * @max 9007199254740991
+     */
     healthCheckTcpPort?: number | null;
     /** @format date-time */
     createdAt: string;
@@ -1094,11 +1267,12 @@ export interface ListAgentsData {
       createdAt: string;
       /** @format date-time */
       updatedAt: string;
-    } | null;
+    };
     agentNetworkPolicy?: {
       id: string;
       agentId: string;
       allowInternetAccess: boolean;
+      allowTraefikAccess: boolean;
       /** @format date-time */
       createdAt: string;
       /** @format date-time */
@@ -1124,7 +1298,7 @@ export interface ListAgentsData {
           projectId: string;
         };
       }[];
-    } | null;
+    };
   }[];
   /**
    * @min -9007199254740991
@@ -1166,9 +1340,25 @@ export interface SaveAgentPayload {
   gitUsername?: string | null;
   gitToken?: string | null;
   dockerfilePath: string;
+  /**
+   * @min -9007199254740991
+   * @max 9007199254740991
+   */
   cpuRequest?: number | null;
+  /**
+   * @min -9007199254740991
+   * @max 9007199254740991
+   */
   cpuLimit?: number | null;
+  /**
+   * @min -9007199254740991
+   * @max 9007199254740991
+   */
   memoryRequest?: number | null;
+  /**
+   * @min -9007199254740991
+   * @max 9007199254740991
+   */
   memoryLimit?: number | null;
   encryptedEnvVars?: string | null;
   containerCommand?: string | null;
@@ -1184,6 +1374,10 @@ export interface SaveAgentPayload {
   healthChechHttpGetPath?: string | null;
   healthCheckHttpScheme?: string | null;
   healthCheckHttpHeadersJson?: string | null;
+  /**
+   * @min -9007199254740991
+   * @max 9007199254740991
+   */
   healthCheckHttpPort?: number | null;
   /**
    * @min -9007199254740991
@@ -1200,6 +1394,10 @@ export interface SaveAgentPayload {
    * @max 9007199254740991
    */
   healthCheckFailureThreshold: number;
+  /**
+   * @min -9007199254740991
+   * @max 9007199254740991
+   */
   healthCheckTcpPort?: number | null;
   agentDomains: {
     id?: string;
@@ -1234,6 +1432,8 @@ export interface SaveAgentPayload {
     id?: string;
     /** @default true */
     allowInternetAccess: boolean;
+    /** @default false */
+    allowTraefikAccess: boolean;
     rules: {
       id?: string;
       /** @default "EGRESS" */
@@ -1248,7 +1448,7 @@ export interface SaveAgentPayload {
       /** @default "TCP" */
       protocol: string;
     }[];
-  } | null;
+  };
 }
 
 export interface SaveAgentData {
@@ -1267,9 +1467,25 @@ export interface SaveAgentData {
   gitUsername?: string | null;
   gitToken?: string | null;
   dockerfilePath: string;
+  /**
+   * @min -9007199254740991
+   * @max 9007199254740991
+   */
   cpuRequest?: number | null;
+  /**
+   * @min -9007199254740991
+   * @max 9007199254740991
+   */
   cpuLimit?: number | null;
+  /**
+   * @min -9007199254740991
+   * @max 9007199254740991
+   */
   memoryRequest?: number | null;
+  /**
+   * @min -9007199254740991
+   * @max 9007199254740991
+   */
   memoryLimit?: number | null;
   encryptedEnvVars?: string | null;
   containerCommand?: string | null;
@@ -1285,6 +1501,10 @@ export interface SaveAgentData {
   healthChechHttpGetPath?: string | null;
   healthCheckHttpScheme?: string | null;
   healthCheckHttpHeadersJson?: string | null;
+  /**
+   * @min -9007199254740991
+   * @max 9007199254740991
+   */
   healthCheckHttpPort?: number | null;
   /**
    * @min -9007199254740991
@@ -1301,6 +1521,10 @@ export interface SaveAgentData {
    * @max 9007199254740991
    */
   healthCheckFailureThreshold: number;
+  /**
+   * @min -9007199254740991
+   * @max 9007199254740991
+   */
   healthCheckTcpPort?: number | null;
   /** @format date-time */
   createdAt: string;
@@ -1376,11 +1600,12 @@ export interface SaveAgentData {
     createdAt: string;
     /** @format date-time */
     updatedAt: string;
-  } | null;
+  };
   agentNetworkPolicy?: {
     id: string;
     agentId: string;
     allowInternetAccess: boolean;
+    allowTraefikAccess: boolean;
     /** @format date-time */
     createdAt: string;
     /** @format date-time */
@@ -1406,7 +1631,7 @@ export interface SaveAgentData {
         projectId: string;
       };
     }[];
-  } | null;
+  };
 }
 
 export type SaveAgentError = {
@@ -1440,9 +1665,25 @@ export interface GetAgentData {
   gitUsername?: string | null;
   gitToken?: string | null;
   dockerfilePath: string;
+  /**
+   * @min -9007199254740991
+   * @max 9007199254740991
+   */
   cpuRequest?: number | null;
+  /**
+   * @min -9007199254740991
+   * @max 9007199254740991
+   */
   cpuLimit?: number | null;
+  /**
+   * @min -9007199254740991
+   * @max 9007199254740991
+   */
   memoryRequest?: number | null;
+  /**
+   * @min -9007199254740991
+   * @max 9007199254740991
+   */
   memoryLimit?: number | null;
   encryptedEnvVars?: string | null;
   containerCommand?: string | null;
@@ -1458,6 +1699,10 @@ export interface GetAgentData {
   healthChechHttpGetPath?: string | null;
   healthCheckHttpScheme?: string | null;
   healthCheckHttpHeadersJson?: string | null;
+  /**
+   * @min -9007199254740991
+   * @max 9007199254740991
+   */
   healthCheckHttpPort?: number | null;
   /**
    * @min -9007199254740991
@@ -1474,6 +1719,10 @@ export interface GetAgentData {
    * @max 9007199254740991
    */
   healthCheckFailureThreshold: number;
+  /**
+   * @min -9007199254740991
+   * @max 9007199254740991
+   */
   healthCheckTcpPort?: number | null;
   /** @format date-time */
   createdAt: string;
@@ -1549,11 +1798,12 @@ export interface GetAgentData {
     createdAt: string;
     /** @format date-time */
     updatedAt: string;
-  } | null;
+  };
   agentNetworkPolicy?: {
     id: string;
     agentId: string;
     allowInternetAccess: boolean;
+    allowTraefikAccess: boolean;
     /** @format date-time */
     createdAt: string;
     /** @format date-time */
@@ -1579,7 +1829,7 @@ export interface GetAgentData {
         projectId: string;
       };
     }[];
-  } | null;
+  };
 }
 
 export type GetAgentError = {
@@ -2078,10 +2328,6 @@ export interface ListAgentSandboxFilesData {
      * @max 9007199254740991
      */
     size?: number;
-    /**
-     * @format date-time
-     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d+)?)?(?:Z))$
-     */
     modifiedAt?: string;
   }[];
   /**
@@ -2258,6 +2504,10 @@ export interface GetAppDeploymentLogsParams {
 export interface GetAppDeploymentLogsData {
   appId: string;
   deplyomentId: string;
+  /**
+   * @exclusiveMin 0
+   * @max 9007199254740991
+   */
   tailLines: number | null;
   logs: string;
 }
